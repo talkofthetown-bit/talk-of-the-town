@@ -258,6 +258,35 @@ a.pill{text-decoration:none;color:var(--ink)}
 
 .ncwrap{padding:0 0 104px;background:var(--paper)}.ncwrap .nightcard{margin-top:0}
 @media (max-width:640px){.ncwrap{padding-bottom:72px}}
+
+/* apply block */
+.nightcard.apply{max-width:1180px;padding:52px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center}
+.pitch{position:relative;z-index:1}
+.pitch h3{font-family:var(--head);font-size:clamp(28px,3vw,38px);line-height:1.12;color:#fff;margin:0 0 18px}
+.pitch .lede{color:#EAF3FF;font-size:17px;line-height:1.6;margin:0 0 26px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ticks li{position:relative;padding-left:40px}
+.ticks li:before{content:"\2713";position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:#DDF58A;color:#0A2B5E;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ticks b{display:block;font:700 19px var(--head);color:#F4FEC9;margin-bottom:4px}
+.ticks span{color:#EAF3FF;font-size:15.5px;line-height:1.55}
+.apply .pick{gap:18px;padding:34px}
+.apply .pick p{color:#fff;font-size:16px;line-height:1.6;margin:0}
+.apply .pick p.muted{color:#D6E6FF;font-size:15px}
+.apply .pick .btn.big{margin:0;padding:20px 24px;font-size:17px;text-align:center;text-transform:none}
+@media (max-width:980px){.nightcard.apply{grid-template-columns:minmax(0,1fr);padding:34px}}
+.apply .pitch,.apply .pick{min-width:0}
+@media (max-width:640px){.nightcard.apply{padding:26px 22px;gap:24px}.pitch h3{font-size:24px}.pitch .lede{font-size:15.5px}.ticks b{font-size:17px}.ticks span{font-size:15px}.apply .pick{padding:24px 20px}.apply .pick .btn.big{font-size:15.5px;padding:16px 18px}}
+
+/* apply column in book */
+.applycol h2{font-size:clamp(32px,4vw,50px);line-height:1.08}
+.applycol .lead{font-size:18px;line-height:1.6}
+.list.rich{gap:18px;margin:6px 0 28px}
+.list.rich b{display:block;font:700 19px var(--head);color:var(--cream);margin-bottom:3px}
+.list.rich div{font-size:16px;line-height:1.55;color:#EAF3FF}
+.reassure{border-top:1px solid rgba(255,255,255,.22);padding-top:22px;margin-bottom:24px;display:grid;gap:12px}
+.reassure p{margin:0;color:#fff;font-size:16px;line-height:1.6}
+.reassure p+p{color:#D6E6FF;font-size:15px}
+@media (max-width:640px){.applycol h2{font-size:28px}.applycol .lead,.reassure p{font-size:15.5px}.list.rich b{font-size:17px}.list.rich div{font-size:15px}}
 </style></head><body>
 
 <header class="nav" id="nav"><div class="wrap">
@@ -279,7 +308,7 @@ a.pill{text-decoration:none;color:var(--ink)}
  </div>
 </div>
 
-<section class="pain" id="why"><div class="wrap">
+<section class="pain" id="pain"><div class="wrap">
  <div class="pbody">
   <h2>Tired of your SaaS website turning potential customers <em>away?</em> It's time to fix what's costing you signups.</h2>
   <p>You've invested months building your product, refining features and getting people interested. But when potential customers land on your website, they aren't signing up. They're confused about what you offer, unsure why they need it and unconvinced that your product is worth their money.</p>
@@ -367,16 +396,24 @@ a.pill{text-decoration:none;color:var(--ink)}
 </div></section>
 
 <section class="dark book" id="book"><div class="wrap"><div class="grid">
- <div>
-  <div class="eyebrow">Enquiries</div>
-  <h2>Book your <em>spot.</em></h2>
-  <p class="lead">Tell us about your brand and what you need. We read every enquiry and reply fast.</p>
+ <div class="applycol">
+  <div class="eyebrow">Apply</div>
+  <h2>Turn more website visitors into qualified leads and signups, <em>without spending more on traffic.</em></h2>
+  <p class="lead">Your website should make it easy for potential customers to understand your product, trust your business, and take the next step. In just 2 minutes, tell us about your SaaS business and what your website needs. We'll help you turn your homepage into a clearer, more compelling reason to buy.</p>
+  <ul class="list rich">
+   <li><div><b>Copy that connects</b>Make your product's value immediately clear with messaging that speaks to the problems your customers actually want solved.</div></li>
+   <li><div><b>Design that builds trust</b>Stand out from generic SaaS websites with a polished, custom experience that makes your business look credible.</div></li>
+   <li><div><b>A website built to convert</b>Bring your messaging, design, and calls to action together to guide visitors towards signing up or booking a demo.</div></li>
+  </ul>
+  <div class="reassure">
+   <p>No lengthy agency process. No juggling separate copywriters and designers. Just one focused 21-day sprint, from strategy and copy to design and launch.</p>
+   <p>Not sure if you're ready? That's what the application is for. Tell us where your website is falling short, and we'll see if we're the right fit.</p>
+  </div>
   <a class="mail" href="mailto:talkofthetownwork@gmail.com">talkofthetownwork@gmail.com</a>
-  <ul class="list"><li>SaaS Homepage Sprints, web design, copywriting or both</li><li>Honest budget talk from the start</li><li>Reply with next steps, no pressure</li></ul>
  </div>
  <div>
   <form class="card" id="form" novalidate>
-   <h3>Book Your Spot!</h3>
+   <h3>Apply for your Homepage Sprint</h3>
    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off"></label></div>
    <div class="two">
     <div class="fld"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -389,7 +426,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     <div class="fld"><label for="f-bud">Budget</label><select id="f-bud" name="budget" required><option value="">Choose one</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select></div>
    </div>
    <div class="fld"><label for="f-brand">What does your brand do?</label><textarea id="f-brand" name="brand" required placeholder="A few lines is perfect. Add your current website link if you have one."></textarea></div>
-   <button class="btn" type="submit" id="send">Book Your Spot!</button>
+   <button class="btn" type="submit" id="send">Apply for your Homepage Sprint</button>
    <div class="msg" id="msg" role="alert"></div>
    <p class="fine">We only use your details to reply to your enquiry.</p>
   </form>
@@ -487,8 +524,8 @@ form.addEventListener('submit',function(e){
  .then(function(r){return r.json()})
  .then(function(j){
   if(j&&(j.success===true||j.success==='true')){form.style.display='none';$('#done').style.display='block'}
-  else{fail(d,j&&j.message);sendBtn.disabled=false;sendBtn.textContent='Book Your Spot!'}
- }).catch(function(x){fail(d,'network: '+(x&&x.message||'blocked'));sendBtn.disabled=false;sendBtn.textContent='Book Your Spot!'});
+  else{fail(d,j&&j.message);sendBtn.disabled=false;sendBtn.textContent='Apply for your Homepage Sprint'}
+ }).catch(function(x){fail(d,'network: '+(x&&x.message||'blocked'));sendBtn.disabled=false;sendBtn.textContent='Apply for your Homepage Sprint'});
 });
 $$('.fld input,.fld select,.fld textarea',form).forEach(function(i){i.addEventListener('input',function(){i.closest('.fld').classList.remove('bad')})});
 
