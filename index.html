@@ -287,6 +287,13 @@ a.pill{text-decoration:none;color:var(--ink)}
 .reassure p{margin:0;color:#fff;font-size:16px;line-height:1.6}
 .reassure p+p{color:#D6E6FF;font-size:15px}
 @media (max-width:640px){.applycol h2{font-size:28px}.applycol .lead,.reassure p{font-size:15.5px}.list.rich b{font-size:17px}.list.rich div{font-size:15px}}
+
+.book .grid{align-items:stretch}
+.book .grid>div:last-child{display:flex;flex-direction:column}
+.book form.card{flex:1;display:flex;flex-direction:column}
+.book form.card .fld.grow{flex:1;display:flex;flex-direction:column}
+.book form.card .fld.grow textarea{flex:1;min-height:130px}
+.book form.card .fine{margin-top:14px}
 </style></head><body>
 
 <header class="nav" id="nav"><div class="wrap">
@@ -399,15 +406,15 @@ a.pill{text-decoration:none;color:var(--ink)}
  <div class="applycol">
   <div class="eyebrow">Apply</div>
   <h2>Turn more website visitors into qualified leads and signups, <em>without spending more on traffic.</em></h2>
-  <p class="lead">Your website should make it easy for potential customers to understand your product, trust your business, and take the next step. In just 2 minutes, tell us about your SaaS business and what your website needs. We'll help you turn your homepage into a clearer, more compelling reason to buy.</p>
+  <p class="lead">Tell us about your SaaS business in 2 minutes, and we'll help turn your homepage into a clearer, more compelling reason to buy.</p>
   <ul class="list rich">
-   <li><div><b>Copy that connects</b>Make your product's value immediately clear with messaging that speaks to the problems your customers actually want solved.</div></li>
-   <li><div><b>Design that builds trust</b>Stand out from generic SaaS websites with a polished, custom experience that makes your business look credible.</div></li>
-   <li><div><b>A website built to convert</b>Bring your messaging, design, and calls to action together to guide visitors towards signing up or booking a demo.</div></li>
+   <li><div><b>Copy that connects</b>Messaging that makes your value clear and speaks to the problems customers want solved.</div></li>
+   <li><div><b>Design that builds trust</b>A polished, custom site that makes your business look credible.</div></li>
+   <li><div><b>A website built to convert</b>Copy, design and calls to action working together to get more signups and demos.</div></li>
   </ul>
   <div class="reassure">
-   <p>No lengthy agency process. No juggling separate copywriters and designers. Just one focused 21-day sprint, from strategy and copy to design and launch.</p>
-   <p>Not sure if you're ready? That's what the application is for. Tell us where your website is falling short, and we'll see if we're the right fit.</p>
+   <p>No lengthy agency process and no juggling freelancers. Just one focused 21-day sprint, from strategy to launch.</p>
+   <p>Not sure if you're ready? Apply anyway, and we'll tell you honestly if we're the right fit.</p>
   </div>
   <a class="mail" href="mailto:talkofthetownwork@gmail.com">talkofthetownwork@gmail.com</a>
  </div>
@@ -425,7 +432,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     <div class="fld"><label for="f-svc">What do you need?</label><select id="f-svc" name="service" required><option value="">Choose one</option><option>SaaS Homepage Sprint</option><option>Homepage Teardown</option><option>Web design</option><option>Copywriting</option><option>Web design + copywriting</option></select></div>
     <div class="fld"><label for="f-bud">Budget</label><select id="f-bud" name="budget" required><option value="">Choose one</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select></div>
    </div>
-   <div class="fld"><label for="f-brand">What does your brand do?</label><textarea id="f-brand" name="brand" required placeholder="A few lines is perfect. Add your current website link if you have one."></textarea></div>
+   <div class="fld grow"><label for="f-brand">What does your brand do?</label><textarea id="f-brand" name="brand" required placeholder="A few lines is perfect. Add your current website link if you have one."></textarea></div>
    <button class="btn" type="submit" id="send">Apply for your Homepage Sprint</button>
    <div class="msg" id="msg" role="alert"></div>
    <p class="fine">We only use your details to reply to your enquiry.</p>
