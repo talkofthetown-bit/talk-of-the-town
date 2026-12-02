@@ -532,7 +532,7 @@ a.pill{text-decoration:none;color:var(--ink)}
   <details><summary>How much does it cost?</summary><p>The Landing Page Sprint is $999 for our first 2 clients, then $1,499. That covers research, copy, design, build and 2 rounds of edits. You pay 50% to start and 50% at launch.</p></details>
   <details><summary>How long does it take?</summary><p>16 days from kickoff to a live page. Research takes days 1 to 3, copy days 4 to 7, design days 8 to 12, and we build and launch on days 13 to 16. If we're late, you get $150 off.</p></details>
   <details><summary>What do you need from me?</summary><p>A kickoff call, access to your current site and analytics, and any customer reviews, support tickets or sales call notes you have. We do the rest.</p></details>
-  <details><summary>What if it doesn't work?</summary><p>We track your conversions before and after launch. If they haven't gone up within 30 days, we rewrite the page for free. You just keep it live and share your numbers with us.</p></details>
+  <details><summary>What if it doesn't work?</summary><p>We track your conversions before and after launch. If they haven't gone up within 30 days, we rewrite the page for free. You just keep it live and share your numbers with us. No analytics set up yet? No problem. We'll set up simple tracking for you on day 1, so we have numbers to compare.</p></details>
   <details><summary>Do I need to have my own words ready?</summary><p>No. Writing the copy is a big part of the sprint. We write every line, from the headline to the last button, using your customers' own words.</p></details>
   <details><summary>What do you build it on?</summary><p>Clean, fast code that's yours to keep, or we can hand everything to your developer. On Webflow or Framer? Tell us when you apply and we'll let you know what works.</p></details>
   <details><summary>What happens after I apply?</summary><p>Your application lands straight in our inbox. We reply within a day with next steps and a time for a short call to see if we're the right fit.</p></details>
@@ -568,7 +568,7 @@ a.pill{text-decoration:none;color:var(--ink)}
    <div class="fld"><label for="f-site">Your current site <span style="font-weight:500;color:var(--muted)">(optional)</span></label><input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="yourproduct.com"></div>
    <div class="two">
     <div class="fld"><label for="f-svc">What do you need?</label><select id="f-svc" name="service" required><option value="">Choose one</option><option>SaaS Landing Page Sprint</option><option>Landing Page Teardown</option><option>Web design</option><option>Copywriting</option><option>Web design + copywriting</option></select></div>
-    <div class="fld"><label for="f-bud">Budget</label><select id="f-bud" name="budget" required><option value="">Choose one</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select></div>
+    <div class="fld"><label for="f-bud">When do you want to launch?</label><select id="f-bud" name="launch" required><option value="">Choose one</option><option>As soon as possible</option><option>In the next month</option><option>In 1 to 3 months</option><option>Just exploring for now</option></select></div>
    </div>
    <div class="fld grow"><label for="f-brand">What does your brand do?</label><textarea id="f-brand" name="brand" required placeholder="A few lines is perfect. Add your current website link if you have one."></textarea></div>
    <button class="btn" type="submit" id="send">Apply for your Landing Page Sprint</button>
@@ -648,7 +648,7 @@ function saasPage(){return '<div class="pg"><div class="wrap"><div class="crumb"
 /* form */
 var form=$('#form'),msg=$('#msg'),sendBtn=$('#send');
 function fail(d,m){
- var body=encodeURIComponent('Name: '+d.name+'\nCompany: '+d.company+'\nEmail: '+d.email+'\nSite: '+d.site+'\nNeeds: '+d.service+'\nBudget: '+d.budget+'\n\nAbout the brand:\n'+d.brand);
+ var body=encodeURIComponent('Name: '+d.name+'\nCompany: '+d.company+'\nEmail: '+d.email+'\nSite: '+d.site+'\nNeeds: '+d.service+'\nLaunch: '+d.budget+'\n\nAbout the brand:\n'+d.brand);
  msg.innerHTML='That did not send'+(m?' ('+String(m).replace(/</g,'')+')':'')+'. <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent('Enquiry: '+d.name+' ('+d.service+')')+'&body='+body+'">Tap here to email us your details instead</a>.';
 }
 form.addEventListener('submit',function(e){
@@ -659,7 +659,7 @@ form.addEventListener('submit',function(e){
  if(bad){msg.textContent='Please fill in the highlighted fields.';bad.focus();return}
  var d={name:$('#f-name').value,company:$('#f-co').value,email:$('#f-mail').value,service:$('#f-svc').value,site:$('#f-site').value,budget:$('#f-bud').value,brand:$('#f-brand').value};
  if(!ACCESS_KEY){fail(d);return}
- var payload={access_key:ACCESS_KEY,subject:'New enquiry: '+d.name+' ('+d.service+')',from_name:'Talk Of The Town website',botcheck:'',name:d.name,company:d.company,email:d.email,service:d.service,site:d.site,budget:d.budget,brand:d.brand};
+ var payload={access_key:ACCESS_KEY,subject:'New enquiry: '+d.name+' ('+d.service+')',from_name:'Talk Of The Town website',botcheck:'',name:d.name,company:d.company,email:d.email,service:d.service,site:d.site,launch:d.budget,brand:d.brand};
  sendBtn.disabled=true;sendBtn.textContent='Sending...';
  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
  .then(function(r){return r.json()})
